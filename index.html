@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b55"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>مراجعة القرآن</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
+<style>
+:root{--bg:#f6f3ec;--c:#fff;--t:#1c2b27;--m:#6b7a74;--a:#0f6b55;--b:#e2ddcf;--n:#c9a24b;--g:#0f6b55;--hl:#e8f3ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1916;--c:#172421;--t:#e8efec;--m:#93a39d;--a:#3bb897;--b:#26362f;--n:#d9b45c;--g:#3bb897;--hl:#1b2e28}}
+:root[data-theme="dark"]{--bg:#0f1916;--c:#172421;--t:#e8efec;--m:#93a39d;--a:#3bb897;--b:#26362f;--n:#d9b45c;--g:#3bb897;--hl:#1b2e28}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--t);font-family:Cairo,Tahoma,sans-serif;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--c);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--c);border-bottom:1px solid var(--b);z-index:9;padding:8px 12px}
+h1{font-size:18px;margin:0 0 6px;color:var(--a)}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1;white-space:nowrap}
+main{max-width:640px;margin:0 auto;padding:12px}
+button,select,input{font:inherit;color:var(--t);background:var(--c);border:1px solid var(--b);border-radius:8px;padding:6px 10px}
+button{cursor:pointer}
+button.on,nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.hl{background:var(--hl);border-color:var(--a)}
+.r{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0;flex-wrap:wrap}
+.m{color:var(--m);font-size:13px}
+.big{font-size:28px;font-weight:700;color:var(--a);font-variant-numeric:tabular-nums}
+.tm{font-size:20px;font-variant-numeric:tabular-nums;font-weight:700}
+.go{background:var(--a);color:#fff;border-color:var(--a);min-width:72px}
+.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:0 8px 8px 0}.seg button:last-child{border-radius:8px 0 0 8px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:100px;margin-top:8px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;font-size:9px;text-align:center;color:var(--m)}
+.bars i{display:block;width:100%}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:4px;border-bottom:1px solid var(--b);text-align:right}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{display:block;margin:6px 0}label input,label select{width:100%;box-sizing:border-box}
+.ov{overflow-x:auto}
+</style></head><body>
+<header><h1>مراجعة القرآن واسترجاع المتفلت</h1><nav id="nav"></nav></header>
+<main id="v"></main>
+<script>
+const N="الفاتحة،البقرة،آل عمران،النساء،المائدة،الأنعام،الأعراف،الأنفال،التوبة،يونس،هود،يوسف،الرعد،إبراهيم،الحجر،النحل،الإسراء،الكهف،مريم،طه،الأنبياء،الحج،المؤمنون،النور،الفرقان،الشعراء،النمل،القصص،العنكبوت،الروم،لقمان،السجدة،الأحزاب،سبأ،فاطر،يس،الصافات،ص،الزمر،غافر،فصلت،الشورى،الزخرف،الدخان،الجاثية،الأحقاف،محمد،الفتح،الحجرات،ق،الذاريات،الطور،النجم،القمر،الرحمن،الواقعة،الحديد،المجادلة،الحشر،الممتحنة،الصف،الجمعة،المنافقون،التغابن،الطلاق،التحريم،الملك،القلم،الحاقة،المعارج،نوح،الجن،المزمل،المدثر،القيامة،الإنسان،المرسلات،النبأ،النازعات،عبس،التكوير،الانفطار،المطففين،الانشقاق،البروج،الطارق،الأعلى،الغاشية،الفجر،البلد،الشمس،الليل،الضحى،الشرح،التين،العلق،القدر،البينة،الزلزلة،العاديات،القارعة،التكاثر،العصر،الهمزة،الفيل،قريش،الماعون،الكوثر،الكافرون،النصر،المسد،الإخلاص،الفلق،الناس".split("،");
+const P=[1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,602,603,603,603,604,604,604];
+const A=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const DAYS=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"],CNT=[1,1,1,1,1,1,0];
+const R=(a,b)=>Array.from({length:b-a},(_,i)=>a+i),$=id=>document.getElementById(id);
+// تقسيم القرآن إلى 10 أقسام متوازنة بعدد الصفحات عند حدود السور
+const cut=[0];for(let k=1;k<6;k++){const t=k*604/6;let bi=cut[k-1]+1,best=1e9;for(let j=cut[k-1]+1;j<114;j++){const d=Math.abs(P[j]-1-t);if(d<best){best=d;bi=j}}cut.push(bi)}cut.push(114);
+const pp=k=>(cut[k+1]<114?P[cut[k+1]]:605)-P[cut[k]];
+let c=0;const dayP=CNT.map(n=>R(0,n).map(()=>c++));
+const daySur0=d=>dayP[d].flatMap(k=>R(cut[k],cut[k+1]));
+const eP=s=>s<113?P[s+1]:604;
+const pr=k=>[P[cut[k]],(cut[k+1]<114?P[cut[k+1]]:605)-1];
+function dayIt(d){if(S.f){return(grp(S.f.k)[d]||[]).map(s=>({s,a:P[s],b:eP(s)}))}return daySur0(d).map(s=>({s,a:P[s],b:eP(s)}))}
+const daySur=d=>dayIt(d).map(x=>x.s);
+function grp(k){const ss=R(cut[k],cut[k+1]),w=ss.map(s=>Math.max(1,(s<113?P[s+1]:605)-P[s])),cnt=M=>{let g=1,c=0;w.forEach(x=>{if(c+x>M){g++;c=x}else c+=x});return g};let lo=Math.max(...w),hi=w.reduce((a,b)=>a+b,0);while(lo<hi){const m=(lo+hi)>>1;cnt(m)<=7?hi=m:lo=m+1}const out=[[]];let c=0;ss.forEach((s,i)=>{if(c+w[i]>lo&&out[out.length-1].length){out.push([]);c=0}out[out.length-1].push(s);c+=w[i]});return out}
+let S;try{S=JSON.parse(localStorage.getItem("qr1"))}catch(e){}
+S=S||{};S.logs=S.logs||[];S.rep=S.rep||{};S.md=S.md||{};S.sr=S.sr||7;S.fd=S.fd||[];if(S.f&&S.f.k>5)S.f=null;S.fd=S.fd.filter(k=>k<6);
+const save=()=>{try{localStorage.setItem("qr1",JSON.stringify(S))}catch(e){}};
+const ds=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const di=d=>(d.getDay()+1)%7;
+const f=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+":":"")+String(m).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+let run=null,tab=0;
+const sumT=(T,s)=>S.logs.filter(l=>l.d==T&&(s==null||l.s==s)).reduce((a,l)=>a+l.t,0);
+const live=()=>run?(Date.now()-run.t0)/1000:0;
+function stop(){if(!run)return;const t=Math.round(live());if(t>=1)S.logs.push({d:ds(new Date(run.t0)),s:run.s,m:run.m,t});run=null;save()}
+function tog(s){const same=run&&run.s==s;stop();if(!same)run={s,m:S.md[s]||"n",t0:Date.now()};render()}
+function setM(s,m){if(run&&run.s==s)return;S.md[s]=m;save();render()}
+const hint=s=>{const c=Date.now()-14*864e5,L=S.logs.filter(l=>l.s==s&&new Date(l.d)>=c),n=L.filter(l=>l.m=="n").length,g=L.length-n;return g?"واصل الغيب، وصحّح مواضع التفلت بفتح المصحف":n>=2?"أنت جاهز للانتقال: جرّب الغيب مع المصحف مفتوحًا للتصحيح":"ابدأ بالنظر بتركيز، ثم انتقل إلى الغيب"};
+function today(){const n=new Date(),T=ds(n),it=dayIt(di(n)),dn=it.filter(x=>sumT(T,x.s)>0||(run&&run.s==x.s)).length,fb=S.f?focusBar():"";
+return`<div class="card hl"><div class="m">إجمالي اليوم — ${DAYS[di(n)]}</div><div class="big" id="tot"></div><div class="m">أُنجز ${dn} من ${it.length} سورة</div></div>`+fb+it.map(x=>{const s=x.s,md=(run&&run.s==s)?run.m:(S.md[s]||"n"),on=run&&run.s==s;
+return`<div class="card"><div class="r"><b>${N[s]}</b><span class="m">${A[s]} آية · ص ${x.a}–${x.b}</span></div><div class="r"><div class="seg"><button class="${md=="n"?"on":""}" onclick="setM(${s},'n')">بالنظر</button><button class="${md=="g"?"on":""}" onclick="setM(${s},'g')">عن ظهر قلب</button></div><span class="tm" id="t${s}">${f(sumT(T,s)+(on?live():0))}</span><button class="go" onclick="tog(${s})">${on?"إنهاء":"ابدأ"}</button></div><div class="m">${hint(s)}</div></div>`}).join("")||'<div class="card">يوم راحة ومراجعة للمتفلت: اختر السور التي تتعثر فيها.</div>'}
+function week(){const t=di(new Date());return DAYS.map((d,i)=>`<div class="card${i==t?" hl":""}"><b>${d}</b> <span class="m">${dayP[i].map(k=>"السدس "+(k+1)).join(" + ")}</span><div>${daySur0(i).map(s=>N[s]).join("، ")}</div></div>`).join("")+`<div class="card"><b>الأسداس الستة (متوازنة بعدد الصفحات)</b><div class="ov"><table>${R(0,6).map(k=>`<tr><td>السدس ${k+1}</td><td>${N[cut[k]]} ← ${N[cut[k+1]-1]}</td><td>${pp(k)} ص</td></tr>`).join("")}</table></div></div>`}
+function stats(){const n=S.sr,now=new Date();let tn=0,tg=0,act=0,plan=0,dn=0,bars=[];
+for(let i=n-1;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);const L=S.logs.filter(l=>l.d==ds(d)),a=L.filter(l=>l.m=="n").reduce((x,l)=>x+l.t,0),g=L.filter(l=>l.m=="g").reduce((x,l)=>x+l.t,0),ps=daySur(di(d));tn+=a;tg+=g;plan+=ps.length;dn+=ps.filter(s=>L.some(l=>l.s==s)).length;if(L.length)act++;bars.push([a,g,d.getDate()])}
+let st=0;for(let i=0;i<400;i++){const d=new Date();d.setDate(d.getDate()-i);if(S.logs.some(l=>l.d==ds(d)))st++;else if(i>0)break}
+const mx=Math.max(1,...bars.map(b=>b[0]+b[1])),m=x=>Math.round(x/60),pc=plan?Math.round(dn*100/plan):0;
+return`<div class="seg" style="margin-bottom:10px"><button class="${n==7?"on":""}" onclick="S.sr=7;save();render()">آخر 7 أيام</button><button class="${n==30?"on":""}" onclick="S.sr=30;save();render()">آخر 30 يومًا</button></div>
+<div class="grid"><div class="card"><div class="m">إجمالي الوقت</div><div class="big">${m(tn+tg)} د</div></div><div class="card"><div class="m">أيام الالتزام</div><div class="big">${act}/${n}</div></div><div class="card"><div class="m">إنجاز الورد المخطط</div><div class="big">${pc}%</div></div><div class="card"><div class="m">أيام متتالية</div><div class="big">${st}</div></div></div>
+<div class="card"><div class="r"><span><b style="color:var(--n)">■</b> نظر ${m(tn)} د</span><span><b style="color:var(--g)">■</b> غيب ${m(tg)} د</span></div><div class="bars">${bars.map(b=>`<div><i style="height:${b[1]/mx*80}%;background:var(--g)"></i><i style="height:${b[0]/mx*80}%;background:var(--n)"></i>${n==7?b[2]:""}</div>`).join("")}</div></div>
+<div class="card m">${pc>=80?"التزامك ممتاز، واصل وانتقل بالسور الثابتة إلى الغيب.":pc>=50?"التزام جيد. حاول إنهاء كل سور اليوم ولو بوقت قصير.":"قلّل مدة الجلسة وثبّت الاستمرار: ربع ساعة يوميًا خير من ساعتين متقطعة."}</div>`}
+function tath(){const s0=S.ts!=null?S.ts:daySur(di(new Date()))[0];
+return`<div class="card"><label>السورة<select id="ts" onchange="calc()">${N.map((x,i)=>`<option value="${i}"${i==s0?" selected":""}>${x} (${A[i]})</option>`).join("")}</select></label><div class="grid"><label>تكرار كل آية (مرة)<input id="tr" type="number" min="1" value="${S.tr||20}" oninput="calc()"></label><label>ثواني الآية الواحدة<input id="tx" type="number" min="1" value="${S.tx||8}" oninput="calc()"></label></div></div><div class="card ov" id="tres"></div>
+<div class="card"><b>عدّاد التكرار</b><div class="r"><button onclick="rp(-1)">−</button><span class="big" id="rc">0</span><button class="go" onclick="rp(1)">+1</button></div></div>`}
+function calc(){const s=+$("ts").value,n=A[s],r=+$("tr").value||1,x=+$("tx").value||1;S.ts=s;S.tr=r;S.tx=x;save();$("rc").textContent=S.rep[s]||0;
+const per=Math.ceil(n/5);let pre=0,tot=0,h="<table><tr><th>اليوم</th><th>المهمة</th><th>التكرارات</th><th>دقيقة</th></tr>";
+for(let i=0;i<5;i++){const a=i*per+1,b=Math.min(n,(i+1)*per);if(a>n)break;const nw=b-a+1,rp=nw*r+pre*3,mn=Math.round(rp*x/60);pre+=nw;tot+=rp;h+=`<tr><td>${DAYS[i]}</td><td>جديد: ${a}–${b}${i?" + مراجعة السابق ×3":""}</td><td>${rp}</td><td>${mn}</td></tr>`}
+h+=`<tr><td>${DAYS[5]}</td><td>ربط السورة كاملة ×3 غيبًا</td><td>${n*3}</td><td>${Math.round(n*3*x/60)}</td></tr><tr><td>${DAYS[6]}</td><td>تسميع كامل غيبًا وتصحيح</td><td>${n}</td><td>${Math.round(n*x/60)}</td></tr></table><div class="m">مجموع التكرارات الأسبوعية ≈ ${tot+n*4}</div>`;$("tres").innerHTML=h}
+function rp(d){const s=+$("ts").value;S.rep[s]=Math.max(0,(S.rep[s]||0)+d);save();$("rc").textContent=S.rep[s]}
+const guide=()=>`<div class="card"><b>سلّم الاسترجاع</b><ol><li>بالنظر بتركيز: اقرأ الورد ملاحظًا مواضع التشابه والتفلت.</li><li>النظر مع تغطية الصفحة: اقرأ آية، غطّها، أعدها، ثم قارن.</li><li>الغيب مع مصحف مفتوح للتصحيح: علّم المواضع التي تعثرت فيها.</li><li>الغيب الكامل دون فتح، ثم سجّل الجلسة غيبًا.</li></ol></div>
+<div class="card"><b>قواعد المراجعة</b><ul><li>خصّص وقتًا ثابتًا يوميًا بعد الفجر أو قبل النوم.</li><li>ابدأ بالأضعف حفظًا حين يكون ذهنك صافيًا.</li><li>تكرار مواضع الخطأ أنفع من إعادة السورة كلها.</li><li>اربط المتشابهات بعلامات واضحة، وراجع بمصحف واحد.</li><li>انتقل إلى الغيب بعد جلستي نظر ناجحتين للسورة.</li><li>إن فاتك يوم فلا تضاعف الورد، بل أكمل من الجدول.</li><li>السور التي تتفلت كثيرًا ثبّتها من صفحة التثبيت أسبوعًا كاملًا.</li></ul></div>`;
+function setF(k){const w=+$("fw").value||4;S.f={k,t0:ds(new Date()),w};save();tab=0;render()}
+function endF(d){if(d&&S.f&&!S.fd.includes(S.f.k))S.fd.push(S.f.k);S.f=null;save();render()}
+function focusBar(){const f=S.f,dd=Math.round((new Date(ds(new Date()))-new Date(f.t0))/864e5),tot=f.w*7;return`<div class="card"><b>التركيز على السدس ${f.k+1}</b> <span class="m">(${N[cut[f.k]]} ← ${N[cut[f.k+1]-1]})</span><div class="m">اليوم ${Math.min(dd+1,tot)} من ${tot}${dd+1>tot?" — انتهت المدة":""}</div>${dd+1>tot?`<div>هل أتقنت هذا السدس؟ اختر سدسًا آخر من تبويب الأسداس.</div>`:""}</div>`}
+function ashar(){const f=S.f;let h=`<div class="card"><b>نظام الأسداس</b><div class="m">اختر سدسًا يُوزَّع على أيام الأسبوع بسوره كاملة دون تقطيع، وكرّره طوال المدة حتى تتقنه، ثم انتقل إلى غيره.</div><label>مدة التركيز (أسابيع)<input id="fw" type="number" min="1" max="12" value="${f?f.w:4}"></label>${f?`<div class="r"><button onclick="endF(1)">أتقنته ✓ وإنهاء التركيز</button><button onclick="endF(0)">العودة للورد العام</button></div>`:""}</div>`;
+h+=R(0,6).map(k=>{const dn=S.fd.includes(k),cu=f&&f.k==k;return`<div class="card${cu?" hl":""}"><div class="r"><b>السدس ${k+1} ${dn?"✓":""}</b><span class="m">${pp(k)} ص</span></div><div class="m">${N[cut[k]]} ← ${N[cut[k+1]-1]}</div><button class="${cu?"on":""}" onclick="setF(${k})">${cu?"قيد التركيز":"ركّز عليه"}</button></div>`}).join("");
+if(f)h+=`<div class="card ov"><b>توزيع السدس ${f.k+1} على الأسبوع</b><table>${DAYS.map((d,i)=>{const it=dayIt(i);return`<tr><td>${d}</td><td>${it.length?"ص "+it[0].a+"–"+it[it.length-1].b:"-"}</td><td>${it.length?it.map(x=>N[x.s]).join("، "):"راحة ومراجعة المتفلت"}</td></tr>`}).join("")}</table></div>`;return h}
+const V=[today,ashar,week,stats,tath,guide],NV=["اليوم","الأسداس","الورد","الإحصاءات","التثبيت","المنهج"];
+function render(){$("nav").innerHTML=NV.map((x,i)=>`<button class="${i==tab?"on":""}" onclick="tab=${i};render()">${x}</button>`).join("");$("v").innerHTML=V[tab]();if(tab==4)calc();tick()}
+function tick(){const e=$("tot");if(e)e.textContent=f(sumT(ds(new Date()))+live());if(run){const t=$("t"+run.s);if(t)t.textContent=f(sumT(ds(new Date()),run.s)+live())}}
+setInterval(tick,1000);render();if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>
